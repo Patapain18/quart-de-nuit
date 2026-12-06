@@ -43,6 +43,7 @@ import { angleVu, PORTE_CABINE } from './quart/peur.js';
 import { Apparitions } from './rendu/apparitions.js';
 import { distanceALaTerre } from './rendu/cote.js';
 import { lireOptions, changerOptions, quandOptionsChangent } from './quart/options.js';
+import { pasDeTemps } from './pas-de-temps.js';
 import { COCKPIT, MAT, TIMONERIE } from './bateau/forme.js';
 import { SIEGE, YEUX_POSTE, COTES_VOLETS } from './bateau/interieur-timonerie.js';
 import { NOMS_DISJONCTEURS, BATTERIE, PILOTE, EAU_BATTERIES } from './quart/systemes.js';
@@ -1913,7 +1914,9 @@ if (parametres.has('heure')) {
 }
 
 // ---------- La boucle ----------
-let dernier = performance.now();
+// (l'heure de l'image précédente ; null avant la première : pas performance.now() ici, la
+// première image peut porter une heure plus ancienne, voir pas-de-temps.js)
+let dernier = null;
 let ageInstruments = 0;
 // (outils de vérification : avancer le temps et photographier, depuis la console)
 async function photographier(nom, secondes = 0.5) {
@@ -2022,8 +2025,7 @@ window.__jeu = {
   },
 };
 function boucle(maintenant) {
-  const intervalle = maintenant - dernier;
-  const dt = Math.min(intervalle / 1000, 0.05);
+  const { intervalle, dt } = pasDeTemps(maintenant, dernier);
   dernier = maintenant;
   // (les outils de mise au point font avancer le jeu eux-mêmes, image par image ; et sans
   // carte graphique, il n'y a plus rien à faire)

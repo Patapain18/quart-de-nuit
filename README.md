@@ -63,6 +63,7 @@ npm run test-risees     # une risée arrive à l'heure, on la voit venir, le ven
 npm run test-eclairs    # les éclairs partent des nuages d'orage ; le tonnerre à l'heure ; le mât attire la foudre ; une nuit, cent grains
 npm run test-feux       # les feux de la côte : leurs éclats, leur portée, ce qu'on en voit cette nuit
 npm run test-regulateur # la qualité Auto sur des ordinateurs pour rire (rapide, moyen, petit, processeur lent, navigateur qui économise la batterie) : elle trouve le bon cran, sans aller-retour sans fin
+npm run test-pas-de-temps # le temps ne recule jamais : une première image datée d'avant la fin du chargement ne jette plus le bateau hors de l'eau
 ```
 
 ## Mettre en ligne
