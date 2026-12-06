@@ -36,6 +36,9 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #071014; col
   padding: var(--e6) clamp(var(--e4), 6vw, 96px);
   background: linear-gradient(90deg, rgba(4, 8, 10, 0) 35%, rgba(4, 8, 10, 0.55));
 }
+/* (la page ne défile jamais : quand la carte est plus haute que l'écran, au téléphone à
+   l'horizontale, c'est l'accueil qui défile, sinon Options et À propos restent sous le bas) */
+#accueil { overflow-y: auto; }
 #pause { place-items: center; background: rgba(4, 8, 10, 0.5); }
 #fin, #aube { position: fixed; inset: 0; display: grid; place-items: center; padding: var(--e4); background: rgba(2, 6, 9, 0.72); overflow-y: auto; }
 #aube { background: linear-gradient(180deg, rgba(40, 24, 10, 0.15), rgba(2, 6, 9, 0.7)); }
